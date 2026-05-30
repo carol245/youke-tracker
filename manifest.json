@@ -1,0 +1,22 @@
+{
+  "name": "悠可专用",
+  "short_name": "悠可专用",
+  "description": "悠可的喂养记录小助手",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8e8e0",
+  "theme_color": "#f8e8e0",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f8d8d0"/>
+      <stop offset="100%" style="stop-color:#fce8e0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="100" fill="url(#bg)"/>
+  <!-- 奶瓶 -->
+  <g transform="translate(180, 100)">
+    <!-- 瓶身 -->
+    <rect x="0" y="80" width="140" height="200" rx="30" fill="#fff" stroke="#e8b0a0" stroke-width="6"/>
+    <!-- 瓶口 -->
+    <rect x="40" y="0" width="60" height="90" rx="12" fill="#fff" stroke="#e8b0a0" stroke-width="6"/>
+    <!-- 刻度线 -->
+    <line x1="30" y1="140" x2="80" y2="140" stroke="#e8c0b0" stroke-width="4" stroke-linecap="round"/>
+    <line x1="30" y1="180" x2="80" y2="180" stroke="#e8c0b0" stroke-width="4" stroke-linecap="round"/>
+    <line x1="30" y1="220" x2="80" y2="220" stroke="#e8c0b0" stroke-width="4" stroke-linecap="round"/>
+    <!-- 奶液 -->
+    <rect x="10" y="180" width="120" height="90" rx="20" fill="#fde8e0" opacity="0.7"/>
+  </g>
+  <!-- 心形 -->
+  <g transform="translate(350, 350)">
+    <path d="M0,30 C-10,0 30,-20 0,-50 C-30,-20 10,0 0,30Z" fill="#f0a0a0" opacity="0.6"/>
+  </g>
+</svg>

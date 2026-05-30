@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#f8e8e0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="悠可专用">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>悠可专用</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- 顶部标题栏 -->
+    <header id="header">
+      <h1>悠可专用</h1>
+      <span id="currentDate"></span>
+    </header>
+
+    <!-- 主内容区 -->
+    <main id="main">
+      <!-- Tab 1: 喂奶记录 -->
+      <section id="tab-milk" class="tab-content active">
+        <div class="daily-summary">
+          <div class="summary-label">今日奶量</div>
+          <div class="summary-value"><span id="todayMilkTotal">0</span> ml</div>
+        </div>
+
+        <div class="card">
+          <h3>记录喂奶</h3>
+          <div class="quick-amounts">
+            <button class="btn-amount" data-amount="60">60ml</button>
+            <button class="btn-amount" data-amount="90">90ml</button>
+            <button class="btn-amount" data-amount="120">120ml</button>
+            <button class="btn-amount" data-amount="150">150ml</button>
+            <button class="btn-amount" data-amount="180">180ml</button>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>奶量 (ml)</label>
+              <input type="number" id="milkAmount" placeholder="输入奶量" min="1" max="999" inputmode="numeric">
+            </div>
+            <div class="form-group">
+              <label>时间</label>
+              <input type="time" id="milkTime">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>备注</label>
+            <input type="text" id="milkNote" placeholder="可选备注">
+          </div>
+          <button class="btn-primary" id="btnSaveMilk">保存喂奶记录</button>
+        </div>
+
+        <div class="card">
+          <h3>今日喂奶记录</h3>
+          <div id="milkList" class="record-list">
+            <div class="empty-hint">暂无记录</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: 辅食记录 -->
+      <section id="tab-solid" class="tab-content">
+        <div class="card">
+          <h3>记录辅食</h3>
+          <div class="food-tags" id="foodTags">
+            <button class="btn-tag" data-food="米粉">米粉</button>
+            <button class="btn-tag" data-food="果泥">果泥</button>
+            <button class="btn-tag" data-food="菜泥">菜泥</button>
+            <button class="btn-tag" data-food="蛋黄">蛋黄</button>
+            <button class="btn-tag" data-food="肉泥">肉泥</button>
+            <button class="btn-tag" data-food="粥">粥</button>
+            <button class="btn-tag" data-food="面条">面条</button>
+            <button class="btn-tag" data-food="鱼肉">鱼肉</button>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>食物种类</label>
+              <input type="text" id="foodType" placeholder="输入食物种类">
+            </div>
+            <div class="form-group">
+              <label>时间</label>
+              <input type="time" id="solidTime">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>备注</label>
+            <input type="text" id="solidNote" placeholder="可选备注">
+          </div>
+          <button class="btn-primary" id="btnSaveSolid">保存辅食记录</button>
+        </div>
+
+        <div class="card">
+          <h3>今日辅食记录</h3>
+          <div id="solidList" class="record-list">
+            <div class="empty-hint">暂无记录</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: 统计曲线 -->
+      <section id="tab-chart" class="tab-content">
+        <div class="card">
+          <div class="month-picker">
+            <button class="btn-icon" id="btnPrevMonth">&lt;</button>
+            <span id="chartMonth">2026年5月</span>
+            <button class="btn-icon" id="btnNextMonth">&gt;</button>
+          </div>
+          <div class="chart-container">
+            <canvas id="milkChart"></canvas>
+          </div>
+          <div class="stats-row" id="chartStats">
+            <div class="stat-item">
+              <div class="stat-value" id="statTotal">0</div>
+              <div class="stat-label">本月总奶量(ml)</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="statAvg">0</div>
+              <div class="stat-label">日均奶量(ml)</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="statSolidCount">0</div>
+              <div class="stat-label">本月辅食次数</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部 Tab 导航 -->
+    <nav id="tabBar">
+      <button class="tab-btn active" data-tab="milk">
+        <span class="tab-icon">🍼</span>
+        <span class="tab-label">喂奶</span>
+      </button>
+      <button class="tab-btn" data-tab="solid">
+        <span class="tab-icon">🥣</span>
+        <span class="tab-label">辅食</span>
+      </button>
+      <button class="tab-btn" data-tab="chart">
+        <span class="tab-icon">📊</span>
+        <span class="tab-label">统计</span>
+      </button>
+    </nav>
+
+    <!-- 提醒悬浮按钮 -->
+    <button id="btnReminder" class="fab">⏰</button>
+
+    <!-- 提醒弹窗 -->
+    <div id="reminderModal" class="modal">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>提醒管理</h3>
+          <button class="btn-close" id="btnCloseReminder">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label>提醒内容</label>
+              <input type="text" id="reminderTitle" placeholder="例如：喂奶">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>多少分钟后提醒</label>
+              <input type="number" id="reminderMinutes" placeholder="分钟数" min="1" inputmode="numeric" value="30">
+            </div>
+          </div>
+          <button class="btn-primary" id="btnSaveReminder">添加提醒</button>
+          <h4 style="margin-top:16px;">进行中的提醒</h4>
+          <div id="reminderList" class="record-list">
+            <div class="empty-hint">暂无提醒</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast 提示 -->
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/feeding.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/reminder.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
